@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CORNA — ZayLevelTen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080808;
+  --white: #f5f3ef;
+  --muted: #85817c;
+  --accent: #d8c5a4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND VIDEO */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background: #111;
+}
+
+.background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.42) saturate(.65);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg,
+      rgba(0,0,0,.65),
+      rgba(0,0,0,.18) 45%,
+      rgba(0,0,0,.8)),
+    radial-gradient(circle,
+      transparent 5%,
+      rgba(0,0,0,.5) 100%);
+  pointer-events: none;
+}
+
+/* FILM GRAIN */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .075;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  animation: grain .25s steps(2) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2%,-2%); }
+  50% { transform: translate(-2%,2%); }
+  75% { transform: translate(2%,2%); }
+  100% { transform: translate(-2%,-2%); }
+}
+
+/* HEADER */
+
+header {
+  position: relative;
+  z-index: 6;
+  padding: 30px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 15px;
+  letter-spacing: 7px;
+  font-weight: 700;
+}
+
+.header-right {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* MAIN */
+
+main {
+  min-height: calc(100vh - 100px);
+  padding: 40px 20px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 6;
+  text-align: center;
+}
+
+.track-info {
+  margin-bottom: 35px;
+  animation: fadeUp 1.2s ease both;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 16px;
+}
+
+.track-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 9vw, 90px);
+  font-weight: 500;
+  letter-spacing: 4px;
+  line-height: 1.1;
+}
+
+.artist {
+  color: #c2bdb5;
+  margin-top: 15px;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.separator {
+  width: 55px;
+  height: 1px;
+  background: var(--accent);
+  opacity: .7;
+  margin: 15px auto 25px;
+}
+
+/* LYRICS */
+
+.lyrics-container {
+  height: 210px;
+  width: 100%;
+  max-width: 850px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  mask-image: linear-gradient(
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+.lyric {
+  color: rgba(255,255,255,.28);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(17px, 3vw, 23px);
+  padding: 10px;
+  transition: all .55s ease;
+  opacity: .4;
+}
+
+.lyric.active {
+  color: var(--white);
+  opacity: 1;
+  font-size: clamp(23px, 4vw, 35px);
+  text-shadow: 0 0 25px rgba(255,255,255,.2);
+  transform: scale(1.04);
+}
+
+.lyric.past {
+  opacity: .2;
+}
+
+/* SPOTIFY PLAYER */
+
+.player {
+  width: 100%;
+  max-width: 410px;
+}
+
+.player-label {
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+#spotify-player {
+  width: 100%;
+  min-height: 152px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* TIMESTAMP RECORDER */
+
+.sync-test {
+  width: 100%;
+  max-width: 410px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.sync-test label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin-top: 12px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.mark-area {
+  margin-top: 25px;
+  text-align: center;
+}
+
+#mark-lyric {
+  padding: 14px 25px;
+  background: var(--accent);
+  color: #080808;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#mark-lyric:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+#mark-lyric:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#mark-status {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  padding: 20px;
+  color: rgba(255,255,255,.4);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 23px 6%;
+  }
+
+  main {
+    padding-top: 55px;
+  }
+
+  .track-info {
+    margin-bottom: 30px;
+  }
+
+  .lyrics-container {
+    height: 190px;
+  }
+
+  .header-right {
+    font-size: 8px;
+  }
+}
+
+/* CREATOR CREDIT */
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 20px 30px;
+}
+
+.creator-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 17px;
+  border: 1px solid rgba(216,197,164,.28);
+  border-radius: 999px;
+  background: rgba(8,8,8,.38);
+  color: rgba(245,243,239,.72);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  backdrop-filter: blur(10px);
+  animation: creditFade 1.4s ease both;
+}
+
+.creator-credit span:first-child {
+  color: var(--accent);
+}
+
+.creator-credit .credit-divider {
+  width: 1px;
+  height: 11px;
+  background: rgba(216,197,164,.45);
+}
+
+@keyframes creditFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide the temporary lyric-timing tools from the public page.
+   The recorded timestamps are now built into the lyrics array. */
+.sync-test,
+.mark-area {
+  display: none;
+}
+
+@media(max-width: 600px) {
+  .creator-credit {
+    gap: 9px;
+    padding: 10px 13px;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<div class="background">
+  <video autoplay muted loop playsinline>
+    <source src="assets/zaylevelten.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="overlay"></div>
+<div class="grain"></div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">C.</div>
+  <div class="header-right">AN AUDIOVISUAL EXPERIENCE</div>
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+  <div class="track-info">
+    <div class="eyebrow">NOW PLAYING</div>
+    <h1 class="track-title">CORNA</h1>
+    <p class="artist">ZAYLEVELTEN</p>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- LYRICS -->
+
+  <div class="lyrics-container" id="lyrics">
+    <div class="lyric active">CORNA</div>
+  </div>
+
+  <!-- SPOTIFY -->
+
+  <div class="player">
+    <div class="player-label">LISTEN ON SPOTIFY</div>
+    <div id="spotify-player"></div>
+  </div>
+
+  <!-- MANUAL TIMING -->
+
+  <div class="sync-test">
+    <label for="manual-time">LYRIC TIMING TEST</label>
+
+    <input
+      type="range"
+      id="manual-time"
+      min="0"
+      max="240"
+      value="0"
+      step="0.1"
+    >
+
+    <div class="time">
+      <span id="current-time">00:00</span>
+      <span>PLAYBACK POSITION</span>
+    </div>
+  </div>
+
+  <!-- TIMESTAMP RECORDER -->
+
+  <div class="mark-area">
+    <button id="mark-lyric">MARK NEXT LYRIC</button>
+    <p id="mark-status">Ready to synchronize lyrics</p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="creator-credit">
+    <span>DESIGNED BY LEVI.</span>
+    <span class="credit-divider"></span>
+    <span>BUILT BY JAKE.</span>
+  </div>
+</footer>
+
+<script>
+
+// ==================================
+// 1. SONG LYRICS
+// ==================================
+
+const lyrics = [
+
+  // INTRO
+  { time: 0, text: "Call my plug, make he bring five G', mai I connect" },
+  { time: 4.465, text: "Network, Yami, cone' ne', corner" },
+
+  // CHORUS
+  { time: 7.921, text: "Mama wanna near, she say she wan corner" },
+  { time: 9.523, text: "Talk to me direct, no dey follow corner" },
+  { time: 11.637, text: "Allow me to flex the flex, I wan' corner" },
+  { time: 13.497, text: "Allow me to flex the flex, I bought bola, yami" },
+
+  // VERSE 1
+  { time: 16.423, text: "Corner, yeah" },
+  { time: 19.624, text: "Mama, shey you no go bounce?" },
+  { time: 21.755, text: "Shey you never too tey for the house?" },
+  { time: 24.135, text: "Freak bitch wan dey for my house" },
+  { time: 25.734, text: "Freak bitch got my nut stain on her blouse" },
+  { time: 27.864, text: "Seasick, flow state, be like River Nile" },
+  { time: 29.983, text: "Tenski, hopped in, fuck shit up unannounced" },
+
+  // VERSE 2
+  { time: 32.384, text: "Don Baba, puff Cana, J'" },
+  { time: 34.505, text: "Don Baba, idanski, na me be the way" },
+  { time: 37.155, text: "I no dey talk if I no dey talk the real" },
+  { time: 39.283, text: "Mama enter my DM from the reel" },
+  { time: 41.135, text: "I be superstar, I dey stack it, for real" },
+  { time: 43.272, text: "When I enter, say na point and kill and I get some" },
+  { time: 45.923, text: "Niggas wey go point and kill, they no get joy" },
+  { time: 48.054, text: "Anybody mess with my meal, they go hear am" },
+  { time: 49.903, text: "Kele wanna touch my sh, her body go tell am" },
+  { time: 52.572, text: "Anybody try dey race me, I go tear am, dust am" },
+  { time: 55.215, text: "Na me guide pass for the compound, yami" },
+  { time: 57.612, text: "Baby, take it stea', stea', stea', stea', steady, no dey rush am" },
+  { time: 61.864, text: "Money dey come, money dey come, I dey rush am" },
+  { time: 63.983, text: "Money dey come, when I dey touch" },
+
+  // FINAL CHORUS
+  { time: 66.12, text: "Mama wanna near, she say she wan corner" },
+  { time: 68.235, text: "Talk to me direct, no dey follow corner" },
+  { time: 69.032, text: "Allow me to flex the flex, I wan' corner" },
+  { time: 70.894, text: "Allow me to flex the flex, I bought bola, yami" },
+  { time: 73.013, text: "Mama wanna near, she say she wan corner" },
+  { time: 75.153, text: "Talk to me direct, no dey follow corner" },
+  { time: 77.265, text: "Allow me to flex the flex, I wan' corner" },
+  { time: 79.134, text: "Allow me to flex the flex, I bought bola, yami" }
+
+];
+
+// ==================================
+// 2. ELEMENTS AND VARIABLES
+// ==================================
+
+const lyricsContainer = document.getElementById("lyrics");
+const manualTime = document.getElementById("manual-time");
+const currentTime = document.getElementById("current-time");
+
+const markButton = document.getElementById("mark-lyric");
+const markStatus = document.getElementById("mark-status");
+
+let currentIndex = -1;
+let nextLyricToMark = 1;
+let playbackPosition = 0;
+let spotifyDuration = 99;
+
+// ==================================
+// 3. TIME FORMATTER
+// ==================================
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+
+  return String(minutes).padStart(2, "0") + ":" +
+         String(remaining).padStart(2, "0");
+}
+
+// ==================================
+// 4. DISPLAY LYRICS
+// ==================================
+
+function updateLyrics(seconds) {
+
+  let activeIndex = -1;
+
+  for (let i = 0; i < lyrics.length; i++) {
+    if (seconds >= lyrics[i].time) {
+      activeIndex = i;
+    }
+  }
+
+  if (activeIndex === -1 || activeIndex === currentIndex) return;
+
+  currentIndex = activeIndex;
+  lyricsContainer.innerHTML = "";
+
+  for (
+    let i = Math.max(0, activeIndex - 1);
+    i <= Math.min(lyrics.length - 1, activeIndex + 1);
+    i++
+  ) {
+
+    const line = document.createElement("div");
+    line.className = "lyric";
+    line.textContent = lyrics[i].text;
+
+    if (i === activeIndex) {
+      line.classList.add("active");
+    } else if (i < activeIndex) {
+      line.classList.add("past");
+    }
+
+    lyricsContainer.appendChild(line);
+  }
+}
+
+// ==================================
+// 5. MANUAL PREVIEW
+// ==================================
+
+manualTime.addEventListener("input", () => {
+
+  playbackPosition = Number(manualTime.value);
+
+  currentTime.textContent = formatTime(playbackPosition);
+
+  updateLyrics(playbackPosition);
+
+});
+
+// ==================================
+// 6. RECORD LYRIC TIMESTAMPS
+// ==================================
+
+markButton.addEventListener("click", () => {
+
+  if (nextLyricToMark >= lyrics.length) {
+
+    markStatus.textContent =
+      "All lyrics have been synchronized!";
+
+    markButton.disabled = true;
+    markButton.textContent = "FINISHED";
+
+    console.table(lyrics);
+    return;
+  }
+
+  lyrics[nextLyricToMark].time = playbackPosition;
+
+  markStatus.textContent =
+    "Saved: " + lyrics[nextLyricToMark].text +
+    " at " + formatTime(playbackPosition);
+
+  nextLyricToMark++;
+
+  currentIndex = -1;
+  updateLyrics(playbackPosition);
+
+  if (nextLyricToMark >= lyrics.length) {
+    markButton.textContent = "FINISH SYNC";
+  }
+
+});
+
+// ==================================
+// 7. SPOTIFY IFRAME API
+// ==================================
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+
+  const element = document.getElementById("spotify-player");
+
+  const options = {
+    width: "100%",
+    height: 152,
+    uri: "spotify:track:1ohrNfHdgvBGUx9C1D3MGD"
+  };
+
+  IFrameAPI.createController(element, options, (controller) => {
+
+    controller.addListener("playback_update", (event) => {
+
+      const data = event.data;
+
+      if (!data || !Number.isFinite(data.position)) return;
+
+      playbackPosition = data.position / 1000;
+
+      if (Number.isFinite(data.duration)) {
+        spotifyDuration = data.duration / 1000;
+      }
+
+      manualTime.max = spotifyDuration;
+
+      manualTime.value = playbackPosition;
+
+      currentTime.textContent = formatTime(playbackPosition);
+
+      updateLyrics(playbackPosition);
+
+    });
+
+  });
+
+};
+
+// ==================================
+// 8. LOAD SPOTIFY API
+// ==================================
+
+const spotifyScript = document.createElement("script");
+
+spotifyScript.src =
+  "https://open.spotify.com/embed/iframe-api/v1";
+
+spotifyScript.async = true;
+
+document.body.appendChild(spotifyScript);
+
+</script>
+
+</body>
+</html>
